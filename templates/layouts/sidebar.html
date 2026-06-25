@@ -1,0 +1,73 @@
+<aside class="sidebar">
+
+    <div class="sidebar-header">
+
+        <h1>
+            SF
+        </h1>
+
+        <p>
+            Security First
+        </p>
+
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('pipelines') }}">
+                Pipelines
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('sast') }}">
+                SAST Analysis
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('sca') }}">
+                Dependency Security
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('containers') }}">
+                Container Security
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('iac') }}">
+                IaC Security
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('dast') }}">
+                DAST Analysis
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('reports') }}">
+                Reports
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('settings') }}">
+                Settings
+            </a>
+        </li>
+
+    </ul>
+
+</aside>

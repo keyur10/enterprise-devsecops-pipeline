@@ -1,0 +1,326 @@
+{% extends "layouts/base.html" %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+<div class="dashboard-container">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                Security Operations Dashboard
+            </h1>
+
+            <p>
+                Enterprise DevSecOps Monitoring & Security Overview
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- KPI SECTION -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <span>Total Pipelines</span>
+
+            <h2>
+                {{ stats.pipelines }}
+            </h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Successful Builds</span>
+
+            <h2>
+                {{ stats.passed }}
+            </h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Failed Builds</span>
+
+            <h2>
+                {{ stats.failed }}
+            </h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Critical CVEs</span>
+
+            <h2>
+                {{ stats.critical_cves }}
+            </h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Security Score</span>
+
+            <h2>
+                {{ stats.security_score }}%
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- SECURITY HEALTH -->
+
+    <div class="dashboard-row">
+
+        <div class="dashboard-card">
+
+            <h2>
+                Security Health Overview
+            </h2>
+
+            <div class="health-item">
+
+                <span>Code Security</span>
+
+                <strong>96%</strong>
+
+            </div>
+
+            <div class="health-item">
+
+                <span>Dependency Security</span>
+
+                <strong>91%</strong>
+
+            </div>
+
+            <div class="health-item">
+
+                <span>Container Security</span>
+
+                <strong>94%</strong>
+
+            </div>
+
+            <div class="health-item">
+
+                <span>Infrastructure Security</span>
+
+                <strong>89%</strong>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2>
+                Latest Pipeline Activity
+            </h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Pipeline</th>
+
+                        <th>Status</th>
+
+                        <th>Duration</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>PIPE-001</td>
+
+                        <td>Success</td>
+
+                        <td>3m 12s</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>PIPE-002</td>
+
+                        <td>Failed</td>
+
+                        <td>1m 42s</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>PIPE-003</td>
+
+                        <td>Running</td>
+
+                        <td>--</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- FINDINGS + COMPLIANCE -->
+
+    <div class="dashboard-row">
+
+        <div class="dashboard-card">
+
+            <h2>
+                Recent Security Findings
+            </h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Severity</th>
+
+                        <th>Finding</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Critical</td>
+
+                        <td>SQL Injection Detected</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>High</td>
+
+                        <td>Vulnerable Dependency</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Medium</td>
+
+                        <td>Open Security Group</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2>
+                Compliance Overview
+            </h2>
+
+            <ul>
+
+                <li>
+                    PCI DSS : Passed
+                </li>
+
+                <li>
+                    HIPAA : Passed
+                </li>
+
+                <li>
+                    NIST : Passed
+                </li>
+
+                <li>
+                    CIS Benchmark : Warning
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- TOOLS + ALERTS -->
+
+    <div class="dashboard-row">
+
+        <div class="dashboard-card">
+
+            <h2>
+                Security Tools Status
+            </h2>
+
+            <ul>
+
+                <li>SonarQube : Active</li>
+
+                <li>Trivy : Active</li>
+
+                <li>Checkov : Active</li>
+
+                <li>OWASP ZAP : Active</li>
+
+            </ul>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2>
+                Recent Alerts
+            </h2>
+
+            <ul>
+
+                <li>
+                    Critical vulnerability detected in payment service.
+                </li>
+
+                <li>
+                    Failed compliance policy identified.
+                </li>
+
+                <li>
+                    Container image requires patching.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

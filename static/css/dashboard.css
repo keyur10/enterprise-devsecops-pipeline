@@ -1,0 +1,390 @@
+/* ====================================
+   ROOT
+==================================== */
+
+:root {
+
+    --bg-primary: #f4f1ed;
+
+    --bg-secondary: #ece7e1;
+
+    --card-bg: rgba(255,255,255,0.82);
+
+    --brown: #6d5645;
+
+    --brown-light: #a08876;
+
+    --pink: #c99aa4;
+
+    --pink-light: #e8ccd2;
+
+    --text-primary: #222222;
+
+    --text-secondary: #6f6f6f;
+
+    --border: rgba(0,0,0,0.05);
+
+    --shadow:
+        0 10px 40px rgba(0,0,0,0.05);
+
+}
+
+/* ====================================
+   BODY
+==================================== */
+
+body {
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--bg-primary),
+            var(--bg-secondary)
+        );
+
+    min-height: 100vh;
+
+}
+
+/* ====================================
+   DASHBOARD
+==================================== */
+
+.dashboard-container {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 28px;
+
+    position: relative;
+
+}
+
+/* ====================================
+   HEADER
+==================================== */
+
+.page-header {
+
+    padding: 10px 5px;
+
+}
+
+.page-header h1 {
+
+    font-size: 2.3rem;
+
+    font-weight: 700;
+
+    color: var(--text-primary);
+
+    margin-bottom: 10px;
+
+}
+
+.page-header p {
+
+    font-size: 1rem;
+
+    color: var(--text-secondary);
+
+}
+
+/* ====================================
+   KPI SECTION
+==================================== */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+
+    gap: 22px;
+
+}
+
+.stat-card {
+
+    background: var(--card-bg);
+
+    backdrop-filter: blur(18px);
+
+    border-radius: 24px;
+
+    border: 1px solid var(--border);
+
+    padding: 28px;
+
+    transition: 0.3s ease;
+
+    box-shadow: var(--shadow);
+
+}
+
+.stat-card:hover {
+
+    transform: translateY(-6px);
+
+}
+
+.stat-card span {
+
+    display: block;
+
+    font-size: .85rem;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 12px;
+
+}
+
+.stat-card h2 {
+
+    color: var(--brown);
+
+    font-size: 2.4rem;
+
+    font-weight: 700;
+
+}
+
+/* ====================================
+   GRID ROWS
+==================================== */
+
+.dashboard-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+
+}
+
+/* ====================================
+   PANELS
+==================================== */
+
+.dashboard-card {
+
+    background: var(--card-bg);
+
+    backdrop-filter: blur(18px);
+
+    border-radius: 24px;
+
+    border: 1px solid var(--border);
+
+    padding: 28px;
+
+    box-shadow: var(--shadow);
+
+}
+
+.dashboard-card h2 {
+
+    color: var(--brown);
+
+    margin-bottom: 22px;
+
+    font-size: 1.15rem;
+
+    font-weight: 600;
+
+}
+
+/* ====================================
+   HEALTH ITEMS
+==================================== */
+
+.health-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+
+}
+
+.health-item:last-child {
+
+    border-bottom: none;
+
+}
+
+.health-item span {
+
+    color: var(--text-primary);
+
+}
+
+.health-item strong {
+
+    color: var(--pink);
+
+}
+
+/* ====================================
+   TABLES
+==================================== */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+table thead th {
+
+    text-align: left;
+
+    color: var(--text-secondary);
+
+    font-weight: 500;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+
+}
+
+table tbody td {
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+
+}
+
+table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+/* ====================================
+   LISTS
+==================================== */
+
+.dashboard-card ul {
+
+    list-style: none;
+
+}
+
+.dashboard-card ul li {
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+
+    color: var(--text-primary);
+
+}
+
+.dashboard-card ul li:last-child {
+
+    border-bottom: none;
+
+}
+
+/* ====================================
+   STATUS BADGES
+==================================== */
+
+.success {
+
+    color: #2f855a;
+
+}
+
+.failed {
+
+    color: #c53030;
+
+}
+
+.running {
+
+    color: #dd6b20;
+
+}
+
+/* ====================================
+   FLOATING ANIMATION
+==================================== */
+
+@keyframes float {
+
+    0% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-12px);
+
+    }
+
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.floating-element {
+
+    animation:
+        float 6s ease-in-out infinite;
+
+}
+
+/* ====================================
+   RESPONSIVE
+==================================== */
+
+@media (max-width: 1200px) {
+
+    .dashboard-row {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .stats-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .page-header h1 {
+
+        font-size: 1.8rem;
+
+    }
+
+}
